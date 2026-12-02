@@ -124,9 +124,11 @@ Nelle impostazioni è possibile cambiare dipendente, data di inizio controllo, a
 
 Con il tasto destro sull'icona → **Verifica aggiornamenti…** il programma controlla su GitHub se è stata pubblicata una versione più recente. Se c'è:
 
-1. vengono mostrate la versione installata, quella nuova e le novità;
+1. vengono mostrate la versione installata, quella nuova e l'elenco sintetico delle novità; se sono state saltate delle versioni, compaiono le novità di tutte, dalla più recente;
 2. **Scarica e installa** scarica il pacchetto, ne verifica l'impronta SHA-256, crea un backup ZIP dei dati in `Backup\Pre-aggiornamento-*.zip`, sostituisce solo il programma e riavvia PizziniMaker;
 3. giornate, log, note spese, impostazioni e storico restano nella stessa cartella e non vengono toccati.
+
+Se PizziniMaker è già aggiornato, la finestra mostra le novità della versione installata. L'elenco completo è anche nel file `CHANGELOG.md` del progetto su GitHub.
 
 Se l'opzione è attiva, all'avvio (al massimo una volta al giorno) un fumetto avvisa quando è disponibile una nuova versione; nulla viene scaricato senza conferma. Senza connessione a internet il programma funziona normalmente. La cartella del programma deve essere scrivibile (es. Documenti, non `C:\Programmi`). Se la cartella viene spostata, all'avvio successivo il percorso di avvio automatico viene aggiornato quando questa opzione è attiva.
 

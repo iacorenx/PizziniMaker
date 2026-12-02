@@ -23,7 +23,8 @@ Per provare l'app senza toccare dati reali: compilare con `-o <cartella temporan
 ## Convenzioni
 
 - Interfaccia, messaggi, log, documentazione e messaggi di commit in **italiano**; commit in stile `feat:`/`fix:`/`docs:`.
-- Ad ogni rilascio aggiornare `<Version>` in `PizziniMaker.App.csproj`, `README.md`, `docs/GUIDA_UTENTE.md` e `docs/VERIFICA.md`.
+- Ad ogni rilascio aggiornare `<Version>` in `PizziniMaker.App.csproj`, `README.md`, `docs/GUIDA_UTENTE.md` e `docs/VERIFICA.md`, e rinominare «Prossima versione» in `CHANGELOG.md` con `## X.Y.Z (gg/mm/aaaa)`.
+- **CHANGELOG.md**: ogni modifica visibile all'utente aggiunge una riga breve in «Prossima versione», in linguaggio da utente (niente nomi di classi). `publish-portable.ps1 -Release` usa la sezione `## X.Y.Z` come note della release e si ferma se manca; l'app le mostra in Verifica aggiornamenti (`ReleaseNotes`), quindi Markdown minimo: righe `- `, niente tabelle o link.
 - **Mai committare dati personali**: `Impostazioni.json`, `Dati/`, `Log/`, `StoricoSchede.json`, `Backup/`, `NoteSpese/` sono in `.gitignore`. Il repository è (o diventerà) **pubblico**: niente token, chiavi, percorsi di rete aziendali o dati reali in codice, test e documentazione.
 - Compatibilità dei dati: i JSON delle versioni precedenti devono restare leggibili. Nuovi campi con valore predefinito; nuovi valori di `ActivityType`, `ExpenseCategory`, `ExpenseStatus` solo **in coda** (enum serializzati come numero). Migrazioni delle impostazioni tramite `AppSettings.SchemaVersion` (oggi 4) in `PizziniStore.MigrateSettings`; `LoadSettings(saveMigration: false)` per le cartelle di sola lettura (importazione).
 - Dipendenze: solo licenze permissive. **PDFsharp resta alla 6.2.4** (dalla 6.5 è AGPL); Open XML SDK è MIT.

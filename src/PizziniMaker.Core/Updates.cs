@@ -28,6 +28,9 @@ public static class UpdateChecker
 
     public static Uri ReleasesPageUrl { get; } = new($"https://github.com/{Repository}/releases");
 
+    /// <summary>Ultime release pubblicate, per riunire le novità quando si saltano delle versioni.</summary>
+    public static Uri ReleasesUrl { get; } = new($"https://api.github.com/repos/{Repository}/releases?per_page=30");
+
     public static HttpClient CreateHttpClient(Version currentVersion)
     {
         var client = new HttpClient { Timeout = TimeSpan.FromMinutes(5) };
@@ -49,12 +52,43 @@ public static class UpdateChecker
         return ParseRelease(json);
     }
 
+    public static async Task<IReadOnlyList<ReleaseInfo>> GetReleasesAsync(HttpClient client, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(client);
+        using var response = await client.GetAsync(ReleasesUrl, cancellationToken).ConfigureAwait(false);
+        if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
+        {
+            return [];
+        }
+        response.EnsureSuccessStatusCode();
+        var json = await response.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+        return ParseReleases(json);
+    }
+
+    /// <summary>Interpreta la risposta di <c>/releases</c>: solo le release pubblicate con tag valido.</summary>
+    public static IReadOnlyList<ReleaseInfo> ParseReleases(string json)
+    {
+        using var document = JsonDocument.Parse(json);
+        if (document.RootElement.ValueKind != JsonValueKind.Array)
+        {
+            return [];
+        }
+        return document.RootElement.EnumerateArray()
+            .Select(ParseRelease)
+            .OfType<ReleaseInfo>()
+            .ToArray();
+    }
+
     /// <summary>Interpreta la risposta di <c>/releases/latest</c>; null per bozze, pre-release o tag non validi.</summary>
     public static ReleaseInfo? ParseRelease(string json)
     {
         using var document = JsonDocument.Parse(json);
-        var root = document.RootElement;
-        if (GetBool(root, "draft") || GetBool(root, "prerelease"))
+        return ParseRelease(document.RootElement);
+    }
+
+    private static ReleaseInfo? ParseRelease(JsonElement root)
+    {
+        if (root.ValueKind != JsonValueKind.Object || GetBool(root, "draft") || GetBool(root, "prerelease"))
         {
             return null;
         }
@@ -155,6 +189,68 @@ public static class UpdateChecker
 
     private static bool GetBool(JsonElement element, string name) =>
         element.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.True;
+}
+
+/// <summary>Novità delle versioni (note delle release GitHub, scritte da CHANGELOG.md) in testo semplice per l'utente.</summary>
+public static class ReleaseNotes
+{
+    /// <summary>Note generiche delle release 1.3.0–1.5.0, prima del CHANGELOG: non dicono nulla all'utente.</summary>
+    private const string LegacyPlaceholder = "Vedere README.md";
+
+    /// <summary>Toglie la formattazione Markdown essenziale: titoli, grassetto, codice; gli elenchi diventano «•».</summary>
+    public static string ToPlainText(string? markdown)
+    {
+        var lines = new List<string>();
+        foreach (var rawLine in (markdown ?? string.Empty).Replace("\r\n", "\n").Split('\n'))
+        {
+            var line = rawLine.TrimEnd().Replace("**", string.Empty).Replace("`", string.Empty);
+            var trimmed = line.TrimStart();
+            if (trimmed.StartsWith('#'))
+            {
+                line = trimmed.TrimStart('#').Trim();
+            }
+            else if (trimmed.StartsWith("- ") || trimmed.StartsWith("* "))
+            {
+                line = "• " + trimmed[2..].Trim();
+            }
+
+            if (line.Length == 0 && (lines.Count == 0 || lines[^1].Length == 0))
+            {
+                continue; // Niente righe vuote all'inizio o ripetute.
+            }
+            lines.Add(line);
+        }
+        return string.Join(Environment.NewLine, lines).Trim();
+    }
+
+    public static bool HasUsefulNotes(ReleaseInfo release)
+    {
+        ArgumentNullException.ThrowIfNull(release);
+        var text = release.Notes?.Trim() ?? string.Empty;
+        return text.Length > 0 && !text.StartsWith(LegacyPlaceholder, StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>
+    /// Novità delle versioni successive a <paramref name="installed"/> fino a <paramref name="latest"/> compresa,
+    /// dalla più recente; con più versioni ognuna ha il proprio titolo. Vuoto se nessuna ha note utili.
+    /// </summary>
+    public static string Combine(IEnumerable<ReleaseInfo> releases, Version installed, Version latest)
+    {
+        ArgumentNullException.ThrowIfNull(releases);
+        var selected = releases
+            .Where(release => UpdateChecker.IsNewer(release.Version, installed) && !UpdateChecker.IsNewer(release.Version, latest))
+            .Where(HasUsefulNotes)
+            .GroupBy(release => UpdateChecker.Normalize(release.Version))
+            .Select(group => group.First())
+            .OrderByDescending(release => release.Version)
+            .ToArray();
+        if (selected.Length == 1)
+        {
+            return ToPlainText(selected[0].Notes);
+        }
+        return string.Join(Environment.NewLine + Environment.NewLine, selected.Select(release =>
+            $"Versione {release.Version.ToString(3)}{Environment.NewLine}{ToPlainText(release.Notes)}"));
+    }
 }
 
 /// <summary>

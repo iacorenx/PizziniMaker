@@ -22,6 +22,30 @@ $zipName = "PizziniMaker-$version-$Runtime.zip"
 $zip = Join-Path $artifacts $zipName
 $checksum = "$zip.sha256"
 
+# Le note della release (mostrate dall'app in Verifica aggiornamenti) sono la sezione "## X.Y.Z" di CHANGELOG.md.
+$changelog = Join-Path $root "CHANGELOG.md"
+$notesFile = Join-Path $artifacts "release-notes-$version.md"
+if ($Release) {
+    $lines = Get-Content -LiteralPath $changelog -Encoding UTF8
+    $start = -1
+    for ($i = 0; $i -lt $lines.Count; $i++) {
+        if ($lines[$i] -match "^##\s+$([regex]::Escape($version))(\s|$)") { $start = $i + 1; break }
+    }
+    if ($start -lt 0) {
+        throw "Sezione '## $version' non trovata in CHANGELOG.md: rinominare 'Prossima versione' con numero e data prima del rilascio."
+    }
+    $end = $lines.Count
+    for ($i = $start; $i -lt $lines.Count; $i++) {
+        if ($lines[$i] -match "^##\s") { $end = $i; break }
+    }
+    $notes = ($lines[$start..($end - 1)] -join "`n").Trim()
+    if (-not $notes) {
+        throw "La sezione '## $version' di CHANGELOG.md è vuota."
+    }
+    New-Item -ItemType Directory -Path $artifacts -Force | Out-Null
+    [System.IO.File]::WriteAllText($notesFile, "$notes`n", (New-Object System.Text.UTF8Encoding($false)))
+}
+
 $dotnet = Join-Path $env:USERPROFILE ".dotnet\dotnet.exe"
 if (-not (Test-Path -LiteralPath $dotnet)) {
     $command = Get-Command dotnet -ErrorAction Stop
@@ -94,7 +118,7 @@ if ($Release) {
     $gh = Get-Command gh -ErrorAction Stop
     $tag = "v$version"
     Write-Host "Creazione della release GitHub $tag..."
-    & $gh.Source release create $tag $zip $checksum --title "PizziniMaker $version" --notes "Vedere README.md e docs/GUIDA_UTENTE.md per le novità della versione $version."
+    & $gh.Source release create $tag $zip $checksum --title "PizziniMaker $version" --notes-file $notesFile
     if ($LASTEXITCODE -ne 0) {
         throw "Creazione della release non riuscita."
     }

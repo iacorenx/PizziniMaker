@@ -75,10 +75,18 @@ public partial class UpdateWindow : Window
               "L'aggiornamento sostituisce solo il programma: giornate, log, note spese, impostazioni e storico restano nella cartella. " +
               "Prima dell'installazione viene creato un backup ZIP dei dati in Backup."
             : $"Versione installata: {AppVersion.Display} (ultima pubblicata: {release.Version.ToString(3)}).";
-        if (newer && !string.IsNullOrWhiteSpace(release.Notes))
+        NotesBorder.Visibility = Visibility.Collapsed;
+        if (newer)
         {
-            NotesText.Text = release.Notes.Trim();
-            NotesBorder.Visibility = Visibility.Visible;
+            if (ReleaseNotes.HasUsefulNotes(release))
+            {
+                ShowNotes($"Novità della versione {release.Version.ToString(3)}", ReleaseNotes.ToPlainText(release.Notes));
+            }
+            _ = ShowNotesSinceInstalledAsync(release);
+        }
+        else if (!UpdateChecker.IsNewer(AppVersion.Current, release.Version) && ReleaseNotes.HasUsefulNotes(release))
+        {
+            ShowNotes($"Novità della versione installata ({release.Version.ToString(3)})", ReleaseNotes.ToPlainText(release.Notes));
         }
 
         var canInstall = newer && release.Package is not null && release.Checksum is not null;
@@ -86,6 +94,36 @@ public partial class UpdateWindow : Window
         if (newer && !canInstall)
         {
             StatusText.Text += "\nLa versione pubblicata non contiene il pacchetto verificabile (ZIP e .sha256): scaricarla dalla pagina delle versioni.";
+        }
+    }
+
+    private void ShowNotes(string title, string text)
+    {
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            return;
+        }
+        NotesTitle.Text = title;
+        NotesText.Text = text;
+        NotesBorder.Visibility = Visibility.Visible;
+    }
+
+    /// <summary>Se sono state saltate delle versioni, riunisce le novità di tutte quelle successive all'installata.</summary>
+    private async Task ShowNotesSinceInstalledAsync(ReleaseInfo latest)
+    {
+        try
+        {
+            using var client = UpdateChecker.CreateHttpClient(AppVersion.Current);
+            var releases = await UpdateChecker.GetReleasesAsync(client);
+            var notes = ReleaseNotes.Combine(releases, AppVersion.Current, latest.Version);
+            if (notes.Length > 0 && ReferenceEquals(_release, latest))
+            {
+                ShowNotes($"Novità rispetto alla versione installata ({AppVersion.Display})", notes);
+            }
+        }
+        catch (Exception exception) when (exception is HttpRequestException or TaskCanceledException or System.Text.Json.JsonException)
+        {
+            // Restano le note dell'ultima versione, già mostrate.
         }
     }
 

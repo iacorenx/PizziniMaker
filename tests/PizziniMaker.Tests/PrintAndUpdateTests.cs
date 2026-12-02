@@ -118,6 +118,54 @@ public sealed class PrintAndUpdateTests : IDisposable
     }
 
     [Fact]
+    public void ParseReleases_SkipsDraftsAndInvalidTags()
+    {
+        const string json = """
+            [
+              { "tag_name": "v1.6.0", "body": "- Bozza", "draft": true },
+              { "tag_name": "v1.5.0", "body": "- Descrizione" },
+              { "tag_name": "ultima", "body": "x" },
+              { "tag_name": "v1.4.0", "body": "- Consegna" }
+            ]
+            """;
+
+        var releases = UpdateChecker.ParseReleases(json);
+
+        Assert.Equal([new Version(1, 5, 0), new Version(1, 4, 0)], releases.Select(release => release.Version));
+        Assert.Empty(UpdateChecker.ParseReleases("{}"));
+    }
+
+    [Fact]
+    public void ReleaseNotes_ToPlainText_RemovesMarkdown()
+    {
+        var text = ReleaseNotes.ToPlainText("## Novità\r\n\r\n\r\n- **Campo** `descrizione`\n* Stampa\n");
+
+        Assert.Equal(string.Join(Environment.NewLine, "Novità", "", "• Campo descrizione", "• Stampa"), text);
+    }
+
+    [Fact]
+    public void ReleaseNotes_Combine_ListsSkippedVersionsNewestFirst()
+    {
+        static ReleaseInfo Release(string version, string notes) =>
+            new(Version.Parse(version), "v" + version, version, notes, null, null, null);
+        var releases = new[]
+        {
+            Release("1.6.0", "- Futura"),
+            Release("1.5.0", "- Descrizione"),
+            Release("1.4.0", "Vedere README.md e docs/GUIDA_UTENTE.md per le novità della versione 1.4.0."),
+            Release("1.3.0", "- Mandati"),
+            Release("1.2.0", "- Storico")
+        };
+
+        var text = ReleaseNotes.Combine(releases, new Version(1, 2, 0), new Version(1, 5, 0));
+
+        Assert.Equal(string.Join(Environment.NewLine,
+            "Versione 1.5.0", "• Descrizione", "", "Versione 1.3.0", "• Mandati"), text);
+        Assert.Equal("• Descrizione", ReleaseNotes.Combine(releases, new Version(1, 4, 0), new Version(1, 5, 0)));
+        Assert.Equal(string.Empty, ReleaseNotes.Combine(releases, new Version(1, 5, 0), new Version(1, 5, 0)));
+    }
+
+    [Fact]
     public void ParseRelease_IgnoresPrerelease() =>
         Assert.Null(UpdateChecker.ParseRelease("""{ "tag_name": "v9.0.0", "prerelease": true }"""));
 

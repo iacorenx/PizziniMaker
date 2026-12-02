@@ -15,6 +15,13 @@ Data: 27/11/2026
 - Test automatici: `HasDescription` passa alle opzioni dell'elenco attività solo per le personalizzate; `FORMAZIONE` predefinita con descrizione; `Impostazioni.json` senza il nuovo campo letto come «senza descrizione»; descrizione nel log (`FORMAZIONE - Sicurezza cantieri - 8 ore`) e sul foglietto (`FORMAZIONE Sicurezza cantieri — 8 ore`); la descrizione cambia l'impronta del foglietto (giorno da ristampare).
 - Non provati: interfaccia a schermo (casella **Campo descrizione** nella finestra dell'attività, casella descrizione sotto la riga, nascondimento di numero/CAD/carta) e stampa reale.
 
+## Dopo la 1.5.0: novità nella finestra aggiornamenti (02/12/2026)
+
+- **169 test xUnit superati** (166 + 3 nuovi in `PrintAndUpdateTests`), compilazione senza errori né avvisi.
+- Test automatici: elenco `/releases` senza bozze né tag non validi; conversione delle note in testo semplice (titoli, grassetto, codice, elenchi «•», righe vuote ripetute); novità riunite per le versioni saltate, dalla più recente, ignorando le vecchie note «Vedere README.md…».
+- Script: estrazione della sezione `## 1.5.0` da `CHANGELOG.md` provata a mano; la creazione della release con `--notes-file` non è ancora stata eseguita.
+- Non provata: finestra aggiornamenti a schermo con le novità.
+
 Le sezioni seguenti riportano la verifica completa della 1.3.0, ancora valida per le parti non modificate.
 
 # Verifica 1.3.0 (23/11/2026)
