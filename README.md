@@ -2,7 +2,7 @@
 
 PizziniMaker è un'applicazione desktop portabile per Windows 10 e Windows 11 destinata alla registrazione giornaliera delle ore lavorative. Riprende l'organizzazione e l'aspetto di un piccolo foglio di carta A6 e consente di acquisire, conservare ed esportare le attività svolte.
 
-> **Stato del progetto:** versione 1.5.0 implementata, con descrizione facoltativa delle attività personalizzate, giorni stampati segnati come consegnati, attività MANDATO e PREVENTIVO, note spese con allegati e chilometri, stampa/PDF/Word dei giorni in foglietti A6, aggiornamento da GitHub dal menu dell'icona, importazione automatica alla prima installazione, commenti e storico con suggerimenti, ore di viaggio separate, sabato facoltativo, trasferta, attività personalizzate, chiusura a 8 ore, calendario mensile, festività nazionali e test automatici. Evoluzione multi-dipendente: [docs/ROADMAP.md](docs/ROADMAP.md).
+> **Stato del progetto:** versione 1.5.1 implementata, con novità delle versioni mostrate in Verifica aggiornamenti, descrizione facoltativa delle attività personalizzate, giorni stampati segnati come consegnati, attività MANDATO e PREVENTIVO, note spese con allegati e chilometri, stampa/PDF/Word dei giorni in foglietti A6, aggiornamento da GitHub dal menu dell'icona, importazione automatica alla prima installazione, commenti e storico con suggerimenti, ore di viaggio separate, sabato facoltativo, trasferta, attività personalizzate, chiusura a 8 ore, calendario mensile, festività nazionali e test automatici. Evoluzione multi-dipendente: [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Obiettivi
 

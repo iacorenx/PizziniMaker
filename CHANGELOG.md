@@ -4,6 +4,8 @@ Elenco sintetico per l'utente. Lo script di pubblicazione copia la sezione della
 
 ## Prossima versione
 
+## 1.5.1 (02/12/2026)
+
 - Verifica aggiornamenti mostra le novità delle versioni nuove direttamente nella finestra, anche quando si salta qualche versione.
 - Se PizziniMaker è già aggiornato, la stessa finestra mostra le novità della versione installata.
 

@@ -1,6 +1,6 @@
-# Rapporto di verifica - PizziniMaker 1.5.0
+# Rapporto di verifica - PizziniMaker 1.5.1
 
-Data: 27/11/2026
+Data: 02/12/2026
 
 ## Novità 1.4.0: giorni consegnati
 
@@ -13,14 +13,15 @@ Data: 27/11/2026
 
 - **166 test xUnit superati** (161 + 5 nuovi in `CustomActivitiesTests`), compilazione della soluzione senza errori né avvisi.
 - Test automatici: `HasDescription` passa alle opzioni dell'elenco attività solo per le personalizzate; `FORMAZIONE` predefinita con descrizione; `Impostazioni.json` senza il nuovo campo letto come «senza descrizione»; descrizione nel log (`FORMAZIONE - Sicurezza cantieri - 8 ore`) e sul foglietto (`FORMAZIONE Sicurezza cantieri — 8 ore`); la descrizione cambia l'impronta del foglietto (giorno da ristampare).
-- Non provati: interfaccia a schermo (casella **Campo descrizione** nella finestra dell'attività, casella descrizione sotto la riga, nascondimento di numero/CAD/carta) e stampa reale.
+- Interfaccia provata dall'utente nell'applicazione: casella **Campo descrizione** nella finestra dell'attività e casella descrizione sotto la riga, senza numero, CAD e carta.
+- Non provata: stampa su stampante fisica.
 
-## Dopo la 1.5.0: novità nella finestra aggiornamenti (02/12/2026)
+## Novità 1.5.1: novità nella finestra aggiornamenti (02/12/2026)
 
 - **169 test xUnit superati** (166 + 3 nuovi in `PrintAndUpdateTests`), compilazione senza errori né avvisi.
 - Test automatici: elenco `/releases` senza bozze né tag non validi; conversione delle note in testo semplice (titoli, grassetto, codice, elenchi «•», righe vuote ripetute); novità riunite per le versioni saltate, dalla più recente, ignorando le vecchie note «Vedere README.md…».
-- Script: estrazione della sezione `## 1.5.0` da `CHANGELOG.md` provata a mano; la creazione della release con `--notes-file` non è ancora stata eseguita.
-- Non provata: finestra aggiornamenti a schermo con le novità.
+- Script: le note della release 1.5.0 sono state sostituite con la sezione `## 1.5.0` di `CHANGELOG.md` e lette da `/releases/latest` come le legge l'app; la release 1.5.1 è la prima creata con `--notes-file`.
+- Finestra aggiornamenti con le novità provata dall'utente nell'applicazione.
 
 Le sezioni seguenti riportano la verifica completa della 1.3.0, ancora valida per le parti non modificate.
 
