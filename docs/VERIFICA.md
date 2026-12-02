@@ -1,4 +1,4 @@
-# Rapporto di verifica - PizziniMaker 1.4.0
+# Rapporto di verifica - PizziniMaker 1.5.0
 
 Data: 27/11/2026
 
@@ -9,7 +9,7 @@ Data: 27/11/2026
 - Interfaccia provata in una cartella temporanea con dati fittizi: calendario di stampa con stati *stampare*, *✓ dato*, *ristampa*, *bozza* e legenda; avviso arancio per i giorni da stampare in altri mesi; **Seleziona da stampare** spunta solo i confermati non consegnati; **Segna come consegnati** scrive `deliveredAt` e `deliveredFingerprint` e aggiorna calendario e riepilogo; nella finestra principale compare «✓ Consegnato il …» con **Togli consegnato**, e il contrassegno resta dopo la navigazione tra i giorni (nessuna sovrascrittura dal salvataggio automatico).
 - Non provati: stampa reale (il contrassegno dopo **Stampa…** usa lo stesso `MarkDelivered` provato sopra) e la conferma di **Togli consegnato** (finestra di messaggio).
 
-## Dopo la 1.4.0: descrizione delle attività personalizzate (02/12/2026)
+## Novità 1.5.0: descrizione delle attività personalizzate (02/12/2026)
 
 - **166 test xUnit superati** (161 + 5 nuovi in `CustomActivitiesTests`), compilazione della soluzione senza errori né avvisi.
 - Test automatici: `HasDescription` passa alle opzioni dell'elenco attività solo per le personalizzate; `FORMAZIONE` predefinita con descrizione; `Impostazioni.json` senza il nuovo campo letto come «senza descrizione»; descrizione nel log (`FORMAZIONE - Sicurezza cantieri - 8 ore`) e sul foglietto (`FORMAZIONE Sicurezza cantieri — 8 ore`); la descrizione cambia l'impronta del foglietto (giorno da ristampare).
