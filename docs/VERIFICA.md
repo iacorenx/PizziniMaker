@@ -9,6 +9,12 @@ Data: 27/11/2026
 - Interfaccia provata in una cartella temporanea con dati fittizi: calendario di stampa con stati *stampare*, *✓ dato*, *ristampa*, *bozza* e legenda; avviso arancio per i giorni da stampare in altri mesi; **Seleziona da stampare** spunta solo i confermati non consegnati; **Segna come consegnati** scrive `deliveredAt` e `deliveredFingerprint` e aggiorna calendario e riepilogo; nella finestra principale compare «✓ Consegnato il …» con **Togli consegnato**, e il contrassegno resta dopo la navigazione tra i giorni (nessuna sovrascrittura dal salvataggio automatico).
 - Non provati: stampa reale (il contrassegno dopo **Stampa…** usa lo stesso `MarkDelivered` provato sopra) e la conferma di **Togli consegnato** (finestra di messaggio).
 
+## Dopo la 1.4.0: descrizione delle attività personalizzate (02/12/2026)
+
+- **166 test xUnit superati** (161 + 5 nuovi in `CustomActivitiesTests`), compilazione della soluzione senza errori né avvisi.
+- Test automatici: `HasDescription` passa alle opzioni dell'elenco attività solo per le personalizzate; `FORMAZIONE` predefinita con descrizione; `Impostazioni.json` senza il nuovo campo letto come «senza descrizione»; descrizione nel log (`FORMAZIONE - Sicurezza cantieri - 8 ore`) e sul foglietto (`FORMAZIONE Sicurezza cantieri — 8 ore`); la descrizione cambia l'impronta del foglietto (giorno da ristampare).
+- Non provati: interfaccia a schermo (casella **Campo descrizione** nella finestra dell'attività, casella descrizione sotto la riga, nascondimento di numero/CAD/carta) e stampa reale.
+
 Le sezioni seguenti riportano la verifica completa della 1.3.0, ancora valida per le parti non modificate.
 
 # Verifica 1.3.0 (23/11/2026)

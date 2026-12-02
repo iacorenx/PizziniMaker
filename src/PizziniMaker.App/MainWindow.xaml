@@ -143,7 +143,7 @@
                                                 Click="RemoveEntry_Click" IsEnabled="{Binding IsEditable}" ToolTip="Elimina riga"/>
                                     </Grid>
                                     <Grid Grid.Row="1" Margin="0,5,0,0"
-                                          Visibility="{Binding HasWorkCard, Converter={StaticResource BoolToVisibility}}">
+                                          Visibility="{Binding HasComment, Converter={StaticResource BoolToVisibility}}">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="118"/>
                                             <ColumnDefinition Width="Auto" MinWidth="62"/>
@@ -153,12 +153,23 @@
                                             <RowDefinition Height="Auto"/>
                                             <RowDefinition Height="Auto"/>
                                         </Grid.RowDefinitions>
-                                        <Grid Grid.Row="1" Grid.ColumnSpan="3" Margin="0,5,0,0">
+                                        <Grid Grid.Row="1" Grid.ColumnSpan="3">
+                                            <Grid.Style>
+                                                <Style TargetType="Grid">
+                                                    <Setter Property="Margin" Value="0,5,0,0"/>
+                                                    <Style.Triggers>
+                                                        <!-- Senza numero, CAD e carta la descrizione sale subito sotto l'attività. -->
+                                                        <DataTrigger Binding="{Binding HasWorkCard}" Value="False">
+                                                            <Setter Property="Margin" Value="0"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Grid.Style>
                                             <TextBox x:Name="CommentBox" Text="{Binding WorkCardComment, UpdateSourceTrigger=PropertyChanged}"
                                                      MaxLength="60" IsEnabled="{Binding IsEditable}"
-                                                     ToolTip="Commento della scheda: scrivi per cercare nello storico (↑/↓ per scegliere, Invio per applicare)"
+                                                     ToolTip="{Binding CommentToolTip}"
                                                      PreviewKeyDown="Comment_PreviewKeyDown" LostKeyboardFocus="Comment_LostKeyboardFocus"/>
-                                            <TextBlock Text="Commento (es. cliente o cantiere)" IsHitTestVisible="False"
+                                            <TextBlock Text="{Binding CommentPlaceholder}" IsHitTestVisible="False"
                                                        Margin="8,0,0,0" VerticalAlignment="Center" Foreground="#A39B8C" FontStyle="Italic">
                                                 <TextBlock.Style>
                                                     <Style TargetType="TextBlock">
@@ -239,9 +250,11 @@
                                                      ToolTip="{Binding ReferenceToolTip}"/>
                                         </DockPanel>
                                         <CheckBox Grid.Column="1" Content="CAD" IsChecked="{Binding IsCad}"
-                                                  IsEnabled="{Binding IsEditable}" VerticalAlignment="Center"/>
+                                                  IsEnabled="{Binding IsEditable}" VerticalAlignment="Center"
+                                                  Visibility="{Binding HasWorkCard, Converter={StaticResource BoolToVisibility}}"/>
                                         <CheckBox Grid.Column="2" Content="Su carta" IsChecked="{Binding IsPaperRecorded}"
-                                                  VerticalAlignment="Center" ToolTip="Segnata su scheda cartacea"/>
+                                                  VerticalAlignment="Center" ToolTip="Segnata su scheda cartacea"
+                                                  Visibility="{Binding HasWorkCard, Converter={StaticResource BoolToVisibility}}"/>
                                     </Grid>
                                 </Grid>
                             </Border>

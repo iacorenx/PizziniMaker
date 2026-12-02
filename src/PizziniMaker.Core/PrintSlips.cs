@@ -52,7 +52,7 @@ public static class PrintSlipBuilder
         return new PrintSlip((employeeName ?? string.Empty).Trim().ToUpperInvariant(), day.Date, lines, footer.ToString(), day.IsConfirmed);
     }
 
-    /// <summary>Testo della riga: <c>8092 Baccane — 4,5 ore (CAD)</c>, <c>MANDATO 123/X — 2 ore</c>, <c>VIAGGIO — 1,5 ore</c>.</summary>
+    /// <summary>Testo della riga: <c>8092 Baccane — 4,5 ore (CAD)</c>, <c>MANDATO 123/X — 2 ore</c>, <c>VIAGGIO — 1,5 ore</c>, <c>FORMAZIONE Sicurezza — 8 ore</c>.</summary>
     public static string FormatLine(ActivityEntry entry)
     {
         ArgumentNullException.ThrowIfNull(entry);
@@ -69,6 +69,11 @@ public static class PrintSlipBuilder
         else
         {
             text.Append(entry.GetDisplayName());
+            var description = entry.GetDescription();
+            if (description.Length > 0)
+            {
+                text.Append(' ').Append(description);
+            }
         }
 
         text.Append(" — ").Append(ActivityCatalog.FormatDuration(entry.Minutes));

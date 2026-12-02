@@ -55,6 +55,12 @@ Per provare l'app senza toccare dati reali: compilare con `-o <cartella temporan
 - `MarkDelivered`/`ClearDelivered` non cambiano `LastModifiedAt`/`Revision`: la consegna non è una modifica del contenuto. Dopo la finestra Stampa, `MainViewModel.ReloadFromStore()` evita che il salvataggio automatico riscriva la copia in memoria senza contrassegno.
 - «Seleziona da stampare» agisce sul mese mostrato; i giorni da stampare negli altri mesi sono segnalati da un avviso.
 
+## Decisioni prese (descrizione attività personalizzate)
+
+- `CustomActivityDefinition.HasDescription` (predefinito false, nessuna migrazione; `FORMAZIONE` predefinita con true). La descrizione è salvata in `ActivityEntry.WorkCardComment`, lo stesso campo del commento scheda: nessun nuovo campo nei giorni, compatibile con i file esistenti.
+- Nessuno storico/suggerimenti per le descrizioni (lo storico resta per tipo + numero). Cambiando attività la descrizione resta solo se la nuova la prevede.
+- Una riga con descrizione già scritta la mostra anche se il campo è stato poi disattivato nel catalogo.
+
 ## Da verificare
 
 - Resa delle finestre con scala dello schermo al 125% e 150% (provata solo al 100%).

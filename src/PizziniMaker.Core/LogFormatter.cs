@@ -40,8 +40,14 @@ public static class LogFormatter
             }
             else
             {
-                builder.Append(entry.GetDisplayName())
-                    .Append(" - ")
+                builder.Append(entry.GetDisplayName());
+                var description = entry.GetDescription();
+                if (description.Length > 0)
+                {
+                    builder.Append(" - ").Append(description);
+                }
+
+                builder.Append(" - ")
                     .AppendLine(ActivityCatalog.FormatDuration(entry.Minutes));
             }
         }

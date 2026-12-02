@@ -67,6 +67,7 @@ public partial class CustomActivitiesWindow : Window
     {
         Id = activity.Id,
         Name = activity.Name,
-        Icon = activity.Icon
+        Icon = activity.Icon,
+        HasDescription = activity.HasDescription
     };
 }

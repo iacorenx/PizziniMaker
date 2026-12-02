@@ -21,6 +21,8 @@
                     <StackPanel Orientation="Horizontal" Margin="6,5">
                         <TextBlock Text="{Binding Icon}" FontFamily="Segoe UI Emoji" FontSize="18" Margin="0,0,10,0"/>
                         <TextBlock Text="{Binding Name}" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                        <TextBlock Text="· con descrizione" VerticalAlignment="Center" Margin="8,0,0,0" Foreground="#6C665B"
+                                   Visibility="{Binding HasDescription, Converter={StaticResource BoolToVisibility}}"/>
                     </StackPanel>
                 </DataTemplate>
             </ListBox.ItemTemplate>

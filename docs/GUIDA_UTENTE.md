@@ -41,6 +41,8 @@ La casella **🧳 Trasferta (pernotto fuori)** sotto la data qualifica l'intera 
 
 È disponibile inizialmente **FORMAZIONE 🎓**. Dalla versione 1.2.0 la trasferta non è più un'attività con ore: la voce TRASFERTA viene tolta dal catalogo, mentre le giornate già salvate con una riga TRASFERTA restano invariate. Da **Impostazioni → Gestisci attività personalizzate** è possibile aggiungere, modificare o eliminare altre attività e scegliere la relativa icona. Le modifiche al catalogo non alterano le attività già salvate nei giorni precedenti.
 
+Spuntando **Campo descrizione** nella finestra dell'attività, sotto la riga compare una casella libera (es. per CORSI il nome del corso). La descrizione è facoltativa e viene stampata sul foglietto e scritta nel log accanto al nome dell'attività. Se la si modifica dopo aver consegnato il foglietto, il giorno risulta da ristampare.
+
 ## Chiusura a 8 ore e straordinario
 
 Il pulsante **Conferma giorno** valida i dati, blocca le attività e crea `Log\AAAA-MM-GG.txt`.
@@ -50,7 +52,7 @@ Il pulsante **Conferma giorno** valida i dati, blocca le attività e crea `Log\A
 - Con **più di 8 ore**, viene indicata la quantità di straordinario. La chiusura avviene solo dopo conferma; **Annulla** lascia il giorno aperto. Le ore di viaggio oltre le 8 ore non sono straordinario.
 - Il **sabato** è facoltativo: non c'è un minimo di ore e non viene proposto il completamento a 8 ore. Tutte le ore lavorate valgono come straordinario, tranne quelle di **VIAGGIO**, conteggiate a parte.
 
-Il log riporta totale, eventuale straordinario, ore di viaggio, trasferta e il commento di ogni scheda (ad esempio `8092 - Baccane - 4 ore (CAD) - Carta: no`). Le schede delle giornate confermate entrano nello storico dei suggerimenti. Per modificare ore, attività o numeri di scheda dopo la chiusura usare **Riapri giorno per modifiche**. La riapertura rimuove il log precedente, ricreato alla nuova conferma.
+Il log riporta totale, eventuale straordinario, ore di viaggio, trasferta e il commento di ogni scheda (ad esempio `8092 - Baccane - 4 ore (CAD) - Carta: no`) e la descrizione delle attività personalizzate che la prevedono (ad esempio `FORMAZIONE - Sicurezza cantieri - 8 ore`). Le schede delle giornate confermate entrano nello storico dei suggerimenti. Per modificare ore, attività o numeri di scheda dopo la chiusura usare **Riapri giorno per modifiche**. La riapertura rimuove il log precedente, ricreato alla nuova conferma.
 
 La spunta **Su carta** resta modificabile anche dopo la conferma e aggiorna subito il log senza riaprire il giorno.
 

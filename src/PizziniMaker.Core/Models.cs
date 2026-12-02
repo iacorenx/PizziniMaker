@@ -20,6 +20,9 @@ public sealed class CustomActivityDefinition
     public string Name { get; set; } = string.Empty;
 
     public string Icon { get; set; } = "📌";
+
+    /// <summary>L'attività ha il campo descrizione libero (es. nome del corso). Assente nei file 1.4.0 = no.</summary>
+    public bool HasDescription { get; set; }
 }
 
 public sealed class ActivityEntry
@@ -32,6 +35,7 @@ public sealed class ActivityEntry
 
     public string WorkCardNumber { get; set; } = string.Empty;
 
+    /// <summary>Commento della scheda/mandato/preventivo o descrizione dell'attività personalizzata.</summary>
     public string WorkCardComment { get; set; } = string.Empty;
 
     public bool IsCad { get; set; } = true;
@@ -107,6 +111,6 @@ public sealed class AppSettings
 
     public static List<CustomActivityDefinition> CreateDefaultCustomActivities() =>
     [
-        new() { Name = "FORMAZIONE", Icon = "🎓" }
+        new() { Name = "FORMAZIONE", Icon = "🎓", HasDescription = true }
     ];
 }

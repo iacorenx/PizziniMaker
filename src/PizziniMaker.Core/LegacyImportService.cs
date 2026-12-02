@@ -368,7 +368,8 @@ public static class LegacyImportService
             {
                 Id = Guid.NewGuid(),
                 Name = activity.Name.Trim().ToUpperInvariant(),
-                Icon = string.IsNullOrWhiteSpace(activity.Icon) ? "📌" : activity.Icon
+                Icon = string.IsNullOrWhiteSpace(activity.Icon) ? "📌" : activity.Icon,
+                HasDescription = activity.HasDescription
             })
             .ToArray();
     }

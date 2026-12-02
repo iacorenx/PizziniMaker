@@ -64,9 +64,11 @@ Tipi di attività supportati:
 | `MALATTIA` | No | Sì | No | No |
 | `INFORTUNIO` ⚠ | No | Sì | No | No |
 | `VIAGGIO` 🚗 | No | Sì, contabilità separata | No | No |
-| Personalizzata | No | Sì | No | No |
+| Personalizzata | No (descrizione libera facoltativa, se attivata) | Sì | No | No |
 
 È inclusa inizialmente `FORMAZIONE` 🎓. Dalla 1.2.0 la trasferta è una casella della giornata (🧳, pernotto fuori sede) e non un'attività con ore: la voce `TRASFERTA` viene rimossa dal catalogo con la migrazione delle impostazioni (schema 3), mentre le giornate già salvate restano invariate. Dalle impostazioni è possibile aggiungere, rinominare o eliminare attività personalizzate e assegnare loro un'icona. Nome e icona vengono conservati anche nella singola riga storica, così le modifiche al catalogo non alterano i giorni precedenti.
+
+Per ogni attività personalizzata si può attivare il **campo descrizione** (es. `CORSI` → «Primo soccorso»): testo libero di massimo 60 caratteri, facoltativo, riportato sul foglietto (`FORMAZIONE Sicurezza — 8 ore`) e nel log. Non ha numero, CAD, carta né storico. `FORMAZIONE` lo ha attivo nelle nuove installazioni; nelle impostazioni esistenti va attivato da **Gestisci attività personalizzate → Modifica**. Se il campo viene disattivato, le righe che hanno già una descrizione la conservano e la mostrano.
 
 Per le attività di tipo `SCHEDA`:
 
@@ -208,7 +210,8 @@ Dipendente: Mario Rossi
 Giorno: lunedì 16/11/2026
 
 8092 - Baccane - 4,5 ore (CAD) - Carta: sì
-8125 - 2 ore - Carta: no
+8125 - 1 ora - Carta: no
+FORMAZIONE - Sicurezza cantieri - 1 ora
 VIAGGIO - 1,5 ore
 
 Totale: 8 ore

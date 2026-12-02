@@ -7,7 +7,8 @@ public sealed record ActivitySelection(
     ActivityType Type,
     string Name,
     string Icon,
-    string CustomName = "")
+    string CustomName = "",
+    bool HasDescription = false)
 {
     public string DisplayName => string.IsNullOrWhiteSpace(Icon) ? Name : $"{Icon} {Name}";
 }
@@ -49,7 +50,8 @@ public static class ActivityCatalog
                 ActivityType.Custom,
                 activity.Name.ToUpperInvariant(),
                 activity.Icon,
-                activity.Name.ToUpperInvariant())));
+                activity.Name.ToUpperInvariant(),
+                activity.HasDescription)));
         return options;
     }
 
@@ -77,6 +79,11 @@ public static class ActivityCatalog
     public static string GetDisplayName(this ActivityEntry entry) => entry.Type == ActivityType.Custom
         ? entry.CustomActivityName
         : entry.Type.ToDisplayName();
+
+    /// <summary>Descrizione di un'attività senza numero (es. FORMAZIONE): vuota per schede, mandati e preventivi.</summary>
+    public static string GetDescription(this ActivityEntry entry) => entry.Type.HasWorkCard()
+        ? string.Empty
+        : entry.WorkCardComment?.Trim() ?? string.Empty;
 
     /// <summary>Icona dell'attività: fonte unica per elenco a discesa, calendario e stampa.</summary>
     public static string GetIcon(this ActivityType type) => type switch

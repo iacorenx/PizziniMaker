@@ -35,7 +35,16 @@ public sealed class ActivityEntryViewModel : ObservableObject
         {
             _activityTypes.Add(new ActivitySelection(
                 $"custom:{model.CustomActivityName}", ActivityType.Custom,
-                model.CustomActivityName, model.CustomActivityIcon, model.CustomActivityName));
+                model.CustomActivityName, model.CustomActivityIcon, model.CustomActivityName,
+                HasDescription: !string.IsNullOrWhiteSpace(model.WorkCardComment)));
+        }
+
+        // Descrizione già scritta ma campo poi disattivato nelle impostazioni: in questa riga resta visibile e modificabile.
+        if (model.Type == ActivityType.Custom && !string.IsNullOrWhiteSpace(model.WorkCardComment) &&
+            _activityTypes.FindIndex(option => option.Key.Equals(SelectedActivityKey, StringComparison.OrdinalIgnoreCase)) is var index and >= 0 &&
+            !_activityTypes[index].HasDescription)
+        {
+            _activityTypes[index] = _activityTypes[index] with { HasDescription = true };
         }
     }
 
@@ -85,7 +94,10 @@ public sealed class ActivityEntryViewModel : ObservableObject
             else
             {
                 _model.WorkCardNumber = string.Empty;
-                _model.WorkCardComment = string.Empty;
+                if (!selection.HasDescription)
+                {
+                    _model.WorkCardComment = string.Empty;
+                }
                 _model.IsCad = false;
                 _model.IsPaperRecorded = false;
                 CloseSuggestions();
@@ -95,6 +107,9 @@ public sealed class ActivityEntryViewModel : ObservableObject
             OnPropertyChanged(nameof(Type));
             OnPropertyChanged(nameof(SelectedActivityDisplayName));
             OnPropertyChanged(nameof(HasWorkCard));
+            OnPropertyChanged(nameof(HasComment));
+            OnPropertyChanged(nameof(CommentPlaceholder));
+            OnPropertyChanged(nameof(CommentToolTip));
             OnPropertyChanged(nameof(IsScheda));
             OnPropertyChanged(nameof(IsReference));
             OnPropertyChanged(nameof(ReferenceSuffixMaxLength));
@@ -205,6 +220,18 @@ public sealed class ActivityEntryViewModel : ObservableObject
 
     /// <summary>Scheda, mandato o preventivo: numero, CAD, commento e scheda cartacea.</summary>
     public bool HasWorkCard => Type.HasWorkCard();
+
+    /// <summary>Campo commento/descrizione visibile: attività con scheda o personalizzata con descrizione.</summary>
+    public bool HasComment => HasWorkCard || CurrentSelection?.HasDescription == true;
+
+    public string CommentPlaceholder => HasWorkCard ? "Commento (es. cliente o cantiere)" : "Descrizione (es. nome del corso)";
+
+    public string CommentToolTip => HasWorkCard
+        ? "Commento della scheda: scrivi per cercare nello storico (↑/↓ per scegliere, Invio per applicare)"
+        : "Descrizione dell'attività, riportata sul foglietto e nel log";
+
+    private ActivitySelection? CurrentSelection => _activityTypes.FirstOrDefault(option =>
+        option.Key.Equals(SelectedActivityKey, StringComparison.OrdinalIgnoreCase));
 
     public bool IsScheda => Type == ActivityType.Scheda;
 

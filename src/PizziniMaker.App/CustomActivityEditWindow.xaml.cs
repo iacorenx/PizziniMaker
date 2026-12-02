@@ -16,10 +16,14 @@ public partial class CustomActivityEditWindow : Window
         _otherNames = otherNames.Select(name => name.ToUpperInvariant()).ToArray();
         Activity = activity is null
             ? new CustomActivityDefinition()
-            : new CustomActivityDefinition { Id = activity.Id, Name = activity.Name, Icon = activity.Icon };
+            : new CustomActivityDefinition
+            {
+                Id = activity.Id, Name = activity.Name, Icon = activity.Icon, HasDescription = activity.HasDescription
+            };
         IconComboBox.ItemsSource = Icons;
         IconComboBox.SelectedItem = Icons.Contains(Activity.Icon) ? Activity.Icon : Icons[0];
         NameTextBox.Text = Activity.Name;
+        DescriptionCheckBox.IsChecked = Activity.HasDescription;
         NameTextBox.Focus();
     }
 
@@ -41,6 +45,7 @@ public partial class CustomActivityEditWindow : Window
 
         Activity.Name = name;
         Activity.Icon = IconComboBox.SelectedItem as string ?? "📌";
+        Activity.HasDescription = DescriptionCheckBox.IsChecked == true;
         DialogResult = true;
     }
 }
