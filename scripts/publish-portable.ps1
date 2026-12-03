@@ -87,7 +87,7 @@ $publishArguments = @(
 Invoke-DotNet -Arguments $publishArguments
 
 # Il pacchetto non deve mai contenere dati personali: solo cartelle vuote e documentazione.
-foreach ($personal in @("Impostazioni.json", "StoricoSchede.json", "Backup", "NoteSpese")) {
+foreach ($personal in @("Impostazioni.json", "StoricoSchede.json", "Spritz.json", "Backup", "NoteSpese")) {
     $path = Join-Path $output $personal
     if (Test-Path -LiteralPath $path) {
         Remove-Item -LiteralPath $path -Recurse -Force

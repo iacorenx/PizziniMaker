@@ -4,6 +4,10 @@ Elenco sintetico per l'utente. Lo script di pubblicazione copia la sezione della
 
 ## Prossima versione
 
+## 1.5.2 (03/12/2026)
+
+- Piccoli miglioramenti.
+
 ## 1.5.1 (02/12/2026)
 
 - Verifica aggiornamenti mostra le novità delle versioni nuove direttamente nella finestra, anche quando si salta qualche versione.

@@ -2,9 +2,9 @@
 
 ## Installazione e trasferimento
 
-PizziniMaker (versione 1.5.1) non richiede installazione né runtime aggiuntivi.
+PizziniMaker (versione 1.5.2) non richiede installazione né runtime aggiuntivi.
 
-1. Estrarre `PizziniMaker-1.5.1-win-x64.zip` in una cartella scrivibile, ad esempio `Documenti\PizziniMaker`.
+1. Estrarre `PizziniMaker-1.5.2-win-x64.zip` in una cartella scrivibile, ad esempio `Documenti\PizziniMaker`.
 2. Avviare `PizziniMaker.exe` con l'icona delle due pizze.
 3. Al primo avvio il programma cerca una versione precedente (cartelle vicine, Desktop, Documenti, Download) e propone di importarne **giornate, log, note spese, storico, nome del dipendente e preferenze**. In alternativa si può scegliere la cartella a mano o partire da zero.
 4. Se non si importa nulla, inserire il nome del dipendente e la data dalla quale controllare i giorni mancanti.
@@ -116,7 +116,7 @@ Sabati, domeniche, festività nazionali, giorni futuri e date precedenti all'ini
 
 ## Area di notifica e avvio automatico
 
-La chiusura della finestra con **X** la nasconde ma lascia PizziniMaker disponibile accanto all'orologio. Fare doppio clic sull'icona delle pizze per riaprirlo. Per chiudere completamente usare **Esci** nel menu dell'icona (tasto destro), che riporta anche **la versione installata** e i crediti (`PizziniMaker 1.5.1 · Energy Srl · Iacopo Preci · 2026`).
+La chiusura della finestra con **X** la nasconde ma lascia PizziniMaker disponibile accanto all'orologio. Fare doppio clic sull'icona delle pizze per riaprirlo. Per chiudere completamente usare **Esci** nel menu dell'icona (tasto destro), che riporta anche **la versione installata** e i crediti (`PizziniMaker 1.5.2 · Energy Srl · Iacopo Preci · 2026`).
 
 Nelle impostazioni è possibile cambiare dipendente, data di inizio controllo, attività personalizzate, storico schede, tariffa €/km, modalità sempre in primo piano, avvio con Windows e controllo automatico degli aggiornamenti.
 

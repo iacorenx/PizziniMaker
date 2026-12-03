@@ -1,6 +1,6 @@
-# Rapporto di verifica - PizziniMaker 1.5.1
+# Rapporto di verifica - PizziniMaker 1.5.2
 
-Data: 02/12/2026
+Data: 03/12/2026
 
 ## Novità 1.4.0: giorni consegnati
 
@@ -22,6 +22,13 @@ Data: 02/12/2026
 - Test automatici: elenco `/releases` senza bozze né tag non validi; conversione delle note in testo semplice (titoli, grassetto, codice, elenchi «•», righe vuote ripetute); novità riunite per le versioni saltate, dalla più recente, ignorando le vecchie note «Vedere README.md…».
 - Script: le note della release 1.5.0 sono state sostituite con la sezione `## 1.5.0` di `CHANGELOG.md` e lette da `/releases/latest` come le legge l'app; la release 1.5.1 è la prima creata con `--notes-file`.
 - Finestra aggiornamenti con le novità provata dall'utente nell'applicazione.
+
+## Novità 1.5.2: funzione nascosta (03/12/2026)
+
+- **187 test xUnit superati** (169 + 18 nuovi in `SpritzTests`), compilazione senza errori né avvisi. Dettagli della funzione in `CLAUDE.md`.
+- Test automatici: riconoscimento dell'attività che la sblocca, registro e saldi, ultimo giorno lavorativo del mese e recupero del promemoria, salvataggio, impostazioni 1.5.1 senza i nuovi campi, protezione negli aggiornamenti, backup e importazione.
+- Interfaccia provata in una cartella temporanea con dati fittizi: pulsante con contatore nella finestra principale, finestra del registro (aggiunta, +/−, saldi colorati, salvataggio immediato), disattivazione dalle impostazioni; promemoria registrato all'avvio.
+- Non provato: aspetto del fumetto di notifica a schermo.
 
 Le sezioni seguenti riportano la verifica completa della 1.3.0, ancora valida per le parti non modificate.
 
