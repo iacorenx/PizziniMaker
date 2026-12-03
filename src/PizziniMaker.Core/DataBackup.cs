@@ -31,7 +31,7 @@ public static class DataBackup
             }
         }
 
-        foreach (var file in new[] { store.SettingsFilePath, store.HistoryFilePath })
+        foreach (var file in new[] { store.SettingsFilePath, store.HistoryFilePath, store.SpritzFilePath })
         {
             if (File.Exists(file))
             {

@@ -165,6 +165,9 @@ public partial class MainWindow : Window
         _viewModel.RefreshExpenses();
     }
 
+    private void Spritz_Click(object sender, RoutedEventArgs e) =>
+        ((App)Application.Current).ShowSpritzWindow(this);
+
     private void Print_Click(object sender, RoutedEventArgs e) =>
         ((App)Application.Current).ShowPrintWindow(this);
 

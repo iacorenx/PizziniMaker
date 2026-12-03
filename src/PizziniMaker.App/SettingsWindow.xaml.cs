@@ -20,6 +20,7 @@ public partial class SettingsWindow : Window
     private readonly AppSettings _settings;
     private readonly ISettingsActions? _actions;
     private List<CustomActivityDefinition> _customActivities;
+    private bool _spritzUnlocked;
 
     public SettingsWindow(AppSettings settings, bool initialSetup, ISettingsActions? actions = null)
     {
@@ -34,6 +35,9 @@ public partial class SettingsWindow : Window
         UpdatesCheckBox.IsChecked = settings.CheckUpdatesAtStartup;
         ShowKmRate(settings.KmRateCents);
         UpdateCustomActivitiesSummary();
+        _spritzUnlocked = settings.SpritzUnlocked;
+        SpritzCheckBox.IsChecked = settings.SpritzEnabled;
+        UpdateSpritzSection();
         Title = $"Impostazioni - PizziniMaker {AppVersion.Display}";
         VersionText.Text = $"PizziniMaker {AppVersion.Display} · {AppVersion.Credits}";
 
@@ -54,8 +58,29 @@ public partial class SettingsWindow : Window
         {
             _customActivities = window.SelectedActivities.ToList();
             UpdateCustomActivitiesSummary();
+            CheckSpritzUnlock();
         }
     }
+
+    /// <summary>Easter egg: un'attività chiamata SPRITZ sblocca il conto degli spritz (salvato con Salva).</summary>
+    private void CheckSpritzUnlock()
+    {
+        if (_spritzUnlocked || !AppSettings.HasSpritzActivity(_customActivities))
+        {
+            return;
+        }
+
+        _spritzUnlocked = true;
+        SpritzCheckBox.IsChecked = true;
+        UpdateSpritzSection();
+        MessageBox.Show(this, "🍹 Hai sbloccato il conto degli spritz!\n\n" +
+            "Dopo il salvataggio trovi il pulsante in alto nella finestra principale: " +
+            "segna chi ti deve uno spritz e a chi lo devi tu. Si può disattivare qui nelle impostazioni.",
+            "Salute!", MessageBoxButton.OK, MessageBoxImage.Information);
+    }
+
+    private void UpdateSpritzSection() =>
+        SpritzSection.Visibility = _spritzUnlocked ? Visibility.Visible : Visibility.Collapsed;
 
     private void ManageHistory_Click(object sender, RoutedEventArgs e) => _actions?.ManageWorkCardHistory(this);
 
@@ -75,6 +100,13 @@ public partial class SettingsWindow : Window
             _customActivities.Add(Clone(activity));
         }
         UpdateCustomActivitiesSummary();
+        if (_settings.SpritzUnlocked && !_spritzUnlocked)
+        {
+            _spritzUnlocked = true;
+            SpritzCheckBox.IsChecked = _settings.SpritzEnabled;
+            UpdateSpritzSection();
+        }
+        CheckSpritzUnlock();
 
         if (EmployeeTextBox.Text.Trim().Length == 0)
         {
@@ -129,6 +161,8 @@ public partial class SettingsWindow : Window
         _settings.AlwaysOnTop = TopmostCheckBox.IsChecked == true;
         _settings.LaunchAtStartup = StartupCheckBox.IsChecked == true;
         _settings.CustomActivities = _customActivities.Select(Clone).ToList();
+        _settings.SpritzUnlocked = _spritzUnlocked;
+        _settings.SpritzEnabled = SpritzCheckBox.IsChecked == true;
         DialogResult = true;
     }
 

@@ -1,0 +1,88 @@
+<Window x:Class="PizziniMaker.App.SpritzWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Icon="/PizziniMaker;component/Assets/PizziniMaker.ico"
+        Title="Conto degli spritz" Width="460" Height="520" MinWidth="380" MinHeight="380"
+        WindowStartupLocation="CenterOwner" Background="#FFF9EF" FontFamily="Segoe UI" FontSize="13">
+    <Window.Resources>
+        <Style x:Key="RoundButton" TargetType="Button">
+            <Setter Property="Width" Value="30"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="FontSize" Value="17"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background" Value="#F8F3E9"/>
+            <Setter Property="BorderBrush" Value="#C9BDAA"/>
+        </Style>
+    </Window.Resources>
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <TextBlock FontSize="21" FontWeight="SemiBold" Foreground="#3D392F" TextWrapping="Wrap">
+            <Run Text="🍹" FontFamily="Segoe UI Emoji"/><Run Text=" Conto degli spritz"/>
+        </TextBlock>
+        <TextBlock Grid.Row="1" Margin="0,7,0,12" TextWrapping="Wrap" Foreground="#6C665B"
+                   Text="+ : la persona ti deve uno spritz in più.   − : te ne ha offerto uno, o ne devi uno tu."/>
+        <Grid Grid.Row="2" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="NameTextBox" Padding="6,4" MaxLength="60" KeyDown="NameTextBox_KeyDown"
+                     ToolTip="Nome della persona"/>
+            <Button Grid.Column="1" Content="Aggiungi" Click="Add_Click" Padding="12,4" Margin="8,0,0,0"/>
+        </Grid>
+        <Border Grid.Row="3" BorderBrush="#D8CEBC" BorderThickness="1" Background="White">
+            <Grid>
+                <TextBlock x:Name="EmptyText" Margin="12" TextWrapping="Wrap" Foreground="#8A8274"
+                           Text="Nessuna persona. Scrivi un nome e premi Aggiungi."/>
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <ItemsControl x:Name="AccountsList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="#EFE8DA" BorderThickness="0,0,0,1" Padding="10,7">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto" MinWidth="120"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" VerticalAlignment="Center"
+                                                   TextWrapping="Wrap" Margin="0,0,8,0"/>
+                                        <Button Grid.Column="1" Style="{StaticResource RoundButton}" Content="−"
+                                                Click="Decrement_Click" Tag="{Binding Id}" ToolTip="Uno spritz in meno a tuo favore"/>
+                                        <Border Grid.Column="2" Margin="6,0" Padding="8,3" CornerRadius="3"
+                                                Background="{Binding Background}" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding BalanceText}" Foreground="{Binding Foreground}"
+                                                       FontSize="14" FontWeight="Bold" TextAlignment="Center"
+                                                       FontFamily="Segoe UI, Segoe UI Emoji"/>
+                                        </Border>
+                                        <Button Grid.Column="3" Style="{StaticResource RoundButton}" Content="+"
+                                                Click="Increment_Click" Tag="{Binding Id}" ToolTip="Ti deve uno spritz in più"/>
+                                        <Button Grid.Column="4" Content="×" Click="Remove_Click" Tag="{Binding Id}"
+                                                Width="26" Height="26" Padding="0" Margin="8,0,0,0" Cursor="Hand"
+                                                Background="Transparent" BorderThickness="0" Foreground="#8A8274"
+                                                FontSize="16" ToolTip="Elimina la persona"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+        <TextBlock x:Name="SummaryText" Grid.Row="4" Margin="0,12,0,0" TextWrapping="Wrap" Foreground="#3D392F"/>
+        <WrapPanel Grid.Row="5" HorizontalAlignment="Right" Margin="0,14,0,0">
+            <Button Content="Chiudi" MinWidth="90" Padding="12,6" IsCancel="True" Click="Close_Click"/>
+        </WrapPanel>
+    </Grid>
+</Window>

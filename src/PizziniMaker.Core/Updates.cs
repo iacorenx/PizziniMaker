@@ -266,7 +266,7 @@ public static class UpdateInstaller
     public static IReadOnlySet<string> ProtectedNames { get; } = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
     {
         "Dati", "Log", "NoteSpese", "Backup", "Impostazioni.json", "Impostazioni.json.bak",
-        "StoricoSchede.json", "StoricoSchede.json.bak"
+        "StoricoSchede.json", "StoricoSchede.json.bak", "Spritz.json", "Spritz.json.bak"
     };
 
     /// <summary>Estrae lo ZIP in <paramref name="stagingDirectory"/> e restituisce la cartella che contiene l'eseguibile.</summary>

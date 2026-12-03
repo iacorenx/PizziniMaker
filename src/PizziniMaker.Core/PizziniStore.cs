@@ -28,6 +28,7 @@ public sealed class PizziniStore
         HistoryFilePath = Path.Combine(RootDirectory, "StoricoSchede.json");
         BackupDirectory = Path.Combine(RootDirectory, "Backup");
         ExpenseDirectory = Path.Combine(RootDirectory, "NoteSpese");
+        SpritzFilePath = Path.Combine(RootDirectory, SpritzFileName);
         if (createDirectories)
         {
             Directory.CreateDirectory(DataDirectory);
@@ -48,6 +49,19 @@ public sealed class PizziniStore
     public string BackupDirectory { get; }
 
     public string ExpenseDirectory { get; }
+
+    public const string SpritzFileName = "Spritz.json";
+
+    public string SpritzFilePath { get; }
+
+    /// <summary>Registro degli spritz; vuoto se il file non esiste.</summary>
+    public SpritzLedger LoadSpritz() => (LoadJson<SpritzLedger>(SpritzFilePath) ?? new SpritzLedger()).Normalize();
+
+    public void SaveSpritz(SpritzLedger ledger)
+    {
+        ArgumentNullException.ThrowIfNull(ledger);
+        WriteJsonAtomic(SpritzFilePath, ledger);
+    }
 
     internal T? LoadJsonFile<T>(string path) where T : class => LoadJson<T>(path);
 

@@ -56,6 +56,14 @@
                         <TextBlock Text="{Binding EmployeeName}" FontWeight="SemiBold" Foreground="#353A34"/>
                     </StackPanel>
                     <StackPanel Grid.Column="1" Orientation="Horizontal">
+                        <Button Style="{StaticResource LinkButton}" Click="Spritz_Click"
+                                ToolTip="{Binding SpritzToolTip}" FontFamily="Segoe UI Emoji" FontSize="16"
+                                Visibility="{Binding ShowSpritz, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock>
+                                <Run Text="🍹"/><Run Text="{Binding SpritzBadge, Mode=OneWay}" FontFamily="Segoe UI"
+                                                    FontSize="10" FontWeight="SemiBold" Foreground="#B5520E"/>
+                            </TextBlock>
+                        </Button>
                         <Button Style="{StaticResource LinkButton}" Click="Calendar_Click"
                                 ToolTip="Calendario mensile" Content="📅" FontFamily="Segoe UI Emoji" FontSize="16"/>
                         <Button Style="{StaticResource LinkButton}" Click="Expenses_Click"

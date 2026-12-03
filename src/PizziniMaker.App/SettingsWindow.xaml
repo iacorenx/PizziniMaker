@@ -56,6 +56,18 @@
                         </Button>
                     </StackPanel>
                 </Border>
+                <Border x:Name="SpritzSection" Style="{StaticResource Section}" Visibility="Collapsed">
+                    <StackPanel>
+                        <TextBlock FontWeight="SemiBold" TextWrapping="Wrap">
+                            <Run Text="🍹" FontFamily="Segoe UI Emoji"/><Run Text=" Conto degli spritz"/>
+                        </TextBlock>
+                        <TextBlock Margin="0,4,0,8" TextWrapping="Wrap" Foreground="#6C665B"
+                                   Text="Chi deve offrire uno spritz a chi: pulsante in alto nella finestra principale e promemoria nell'ultimo giorno lavorativo del mese."/>
+                        <CheckBox x:Name="SpritzCheckBox">
+                            <TextBlock Text="Mostra il pulsante spritz e il promemoria di fine mese" TextWrapping="Wrap"/>
+                        </CheckBox>
+                    </StackPanel>
+                </Border>
                 <Border Style="{StaticResource Section}">
                     <StackPanel>
                         <TextBlock Text="Storico schede" FontWeight="SemiBold" TextWrapping="Wrap"/>

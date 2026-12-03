@@ -109,6 +109,36 @@ public sealed class AppSettings
 
     public List<CustomActivityDefinition> CustomActivities { get; set; } = CreateDefaultCustomActivities();
 
+    /// <summary>Nome dell'attività personalizzata che sblocca il conto degli spritz.</summary>
+    public const string SpritzActivityName = "SPRITZ";
+
+    /// <summary>Conto degli spritz sbloccato (una volta creata un'attività SPRITZ resta sbloccato).</summary>
+    public bool SpritzUnlocked { get; set; }
+
+    /// <summary>Pulsante spritz e promemoria di fine mese attivi (vale solo se sbloccato).</summary>
+    public bool SpritzEnabled { get; set; } = true;
+
+    /// <summary>Ultimo mese (aaaa-MM) per cui è stato mostrato il promemoria degli spritz.</summary>
+    public string? LastSpritzReminderMonth { get; set; }
+
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool ShowSpritz =>SpritzUnlocked && SpritzEnabled;
+
+    /// <summary>Sblocca il conto degli spritz se esiste un'attività SPRITZ. Restituisce true se lo ha sbloccato ora.</summary>
+    public bool UnlockSpritzIfNeeded()
+    {
+        if (SpritzUnlocked || !HasSpritzActivity(CustomActivities ?? []))
+        {
+            return false;
+        }
+        SpritzUnlocked = true;
+        SpritzEnabled = true;
+        return true;
+    }
+
+    public static bool HasSpritzActivity(IEnumerable<CustomActivityDefinition> activities) =>
+        activities.Any(activity => string.Equals(activity.Name?.Trim(), SpritzActivityName, StringComparison.OrdinalIgnoreCase));
+
     public static List<CustomActivityDefinition> CreateDefaultCustomActivities() =>
     [
         new() { Name = "FORMAZIONE", Icon = "🎓", HasDescription = true }

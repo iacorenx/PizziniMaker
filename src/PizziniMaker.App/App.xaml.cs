@@ -94,6 +94,12 @@ public partial class App : WpfApplication, ISettingsActions
             }
         }
 
+        if (_settings.UnlockSpritzIfNeeded())
+        {
+            // Attività SPRITZ già presente (es. impostazioni importate): l'easter egg si sblocca.
+            SaveSettings(null);
+        }
+
         _viewModel = new MainViewModel(_store, _settings);
         _mainWindow = new MainWindow(_viewModel)
         {
@@ -102,18 +108,106 @@ public partial class App : WpfApplication, ISettingsActions
         _mainWindow.Show();
         InitializeTrayIcon();
 
+        var balloonShown = false;
         if (afterUpdate)
         {
-            _notifyIcon?.ShowBalloonTip(6000, "PizziniMaker",
+            ShowBalloon(BalloonKind.Other, 6000, "PizziniMaker",
                 $"Aggiornato alla versione {AppVersion.Display}. Dati e impostazioni sono stati mantenuti.", ToolTipIcon.Info);
+            balloonShown = true;
         }
         else if (_viewModel.MissingDaysCount > 0)
         {
-            _notifyIcon?.ShowBalloonTip(6000, "PizziniMaker",
-                _viewModel.MissingDaysText, ToolTipIcon.Warning);
+            ShowBalloon(BalloonKind.Other, 6000, "PizziniMaker", _viewModel.MissingDaysText, ToolTipIcon.Warning);
+            balloonShown = true;
         }
 
+        StartSpritzReminderTimer(balloonShown ? TimeSpan.FromSeconds(10) : TimeSpan.FromSeconds(2));
         _ = CheckForUpdatesInBackgroundAsync();
+    }
+
+    private enum BalloonKind
+    {
+        Other,
+        Update,
+        Spritz
+    }
+
+    private BalloonKind _lastBalloon;
+
+    private void ShowBalloon(BalloonKind kind, int timeout, string title, string text, ToolTipIcon icon)
+    {
+        if (_notifyIcon is null)
+        {
+            return;
+        }
+        _lastBalloon = kind;
+        _notifyIcon.ShowBalloonTip(timeout, title, text, icon);
+    }
+
+    private System.Windows.Threading.DispatcherTimer? _spritzTimer;
+
+    /// <summary>Primo controllo poco dopo l'avvio (senza coprire altri fumetti), poi ogni ora per l'app che resta nella tray.</summary>
+    private void StartSpritzReminderTimer(TimeSpan firstCheck)
+    {
+        _spritzTimer = new System.Windows.Threading.DispatcherTimer { Interval = firstCheck };
+        _spritzTimer.Tick += (_, _) =>
+        {
+            _spritzTimer.Interval = TimeSpan.FromHours(1);
+            CheckSpritzReminder();
+        };
+        _spritzTimer.Start();
+    }
+
+    /// <summary>Promemoria di fine mese: nell'ultimo giorno lavorativo, una volta al mese (recuperato al primo avvio se saltato).</summary>
+    private void CheckSpritzReminder()
+    {
+        if (!_settings.ShowSpritz ||
+            SpritzReminder.GetDueMonth(DateOnly.FromDateTime(DateTime.Today), _settings.LastSpritzReminderMonth) is not { } month)
+        {
+            return;
+        }
+
+        IReadOnlyList<string> messages;
+        try
+        {
+            messages = SpritzReminder.FormatMessages(_store.LoadSpritz());
+        }
+        catch (InvalidDataException)
+        {
+            return;
+        }
+
+        _settings.LastSpritzReminderMonth = month;
+        try
+        {
+            _store.SaveSettings(_settings);
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            // Senza salvataggio il promemoria potrà ricomparire: nessun danno.
+        }
+
+        if (messages.Count > 0)
+        {
+            ShowBalloon(BalloonKind.Spritz, 15000, "Spritz di fine mese", SpritzReminder.FormatNotification(messages),
+                ToolTipIcon.Info);
+        }
+    }
+
+    public void ShowSpritzWindow(Window? owner)
+    {
+        var window = new SpritzWindow(_store);
+        if (owner is { IsVisible: true })
+        {
+            window.Owner = owner;
+        }
+        else
+        {
+            window.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+            window.Topmost = _settings.AlwaysOnTop;
+        }
+        window.ShowDialog();
+        _viewModel.RefreshSpritz();
     }
 
     public const string AfterUpdateArgument = "--dopo-aggiornamento";
@@ -375,7 +469,7 @@ public partial class App : WpfApplication, ISettingsActions
             if (release is not null && UpdateChecker.IsNewer(release.Version, AppVersion.Current))
             {
                 _availableRelease = release;
-                _notifyIcon?.ShowBalloonTip(8000, "PizziniMaker",
+                ShowBalloon(BalloonKind.Update, 8000, "PizziniMaker",
                     $"È disponibile la versione {release.Version.ToString(3)}. Clic qui o tasto destro sull'icona → Verifica aggiornamenti.",
                     ToolTipIcon.Info);
             }
@@ -483,7 +577,12 @@ public partial class App : WpfApplication, ISettingsActions
         _notifyIcon.DoubleClick += (_, _) => Dispatcher.Invoke(ShowMainWindow);
         _notifyIcon.BalloonTipClicked += (_, _) => Dispatcher.Invoke(() =>
         {
-            if (_availableRelease is not null)
+            if (_lastBalloon == BalloonKind.Spritz && _settings.ShowSpritz)
+            {
+                ShowMainWindow();
+                ShowSpritzWindow(_mainWindow);
+            }
+            else if (_availableRelease is not null)
             {
                 ShowUpdateWindow(_availableRelease);
             }

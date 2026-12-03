@@ -23,6 +23,7 @@ public sealed class MainViewModel : ObservableObject
         _store = store;
         Settings = settings;
         ReloadHistory();
+        RefreshSpritz();
         SetDay(store.LoadDay(DateOnly.FromDateTime(DateTime.Today)));
     }
 
@@ -52,6 +53,40 @@ public sealed class MainViewModel : ObservableObject
         {
             DayExpensesBadge = "!";
             ExpensesToolTip = $"Note spese non leggibili: {exception.Message}";
+        }
+    }
+
+    private string _spritzBadge = string.Empty;
+    private string _spritzToolTip = "Conto degli spritz";
+
+    /// <summary>Pulsante spritz visibile (easter egg sbloccato e attivo).</summary>
+    public bool ShowSpritz => Settings.ShowSpritz;
+
+    /// <summary>Numero di persone con un saldo spritz aperto (vuoto se nessuna).</summary>
+    public string SpritzBadge { get => _spritzBadge; private set => SetProperty(ref _spritzBadge, value); }
+
+    public string SpritzToolTip { get => _spritzToolTip; private set => SetProperty(ref _spritzToolTip, value); }
+
+    public void RefreshSpritz()
+    {
+        OnPropertyChanged(nameof(ShowSpritz));
+        if (!ShowSpritz)
+        {
+            return;
+        }
+
+        try
+        {
+            var messages = SpritzReminder.FormatMessages(_store.LoadSpritz());
+            SpritzBadge = messages.Count > 0 ? messages.Count.ToString() : string.Empty;
+            SpritzToolTip = messages.Count == 0
+                ? "Conto degli spritz: tutti pari"
+                : "Conto degli spritz\n" + string.Join("\n", messages);
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or InvalidDataException)
+        {
+            SpritzBadge = "!";
+            SpritzToolTip = $"Conto degli spritz non leggibile: {exception.Message}";
         }
     }
 
@@ -439,6 +474,7 @@ public sealed class MainViewModel : ObservableObject
         Settings = settings;
         OnPropertyChanged(nameof(Settings));
         OnPropertyChanged(nameof(EmployeeName));
+        RefreshSpritz();
         SetDay(_currentDay);
     }
 

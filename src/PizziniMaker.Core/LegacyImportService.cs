@@ -258,6 +258,12 @@ public static class LegacyImportService
                 {
                     currentSettings.KmRateCents = sourceSettings.KmRateCents;
                 }
+                if (sourceSettings.SpritzUnlocked)
+                {
+                    currentSettings.SpritzUnlocked = true;
+                    currentSettings.SpritzEnabled = sourceSettings.SpritzEnabled;
+                    currentSettings.LastSpritzReminderMonth = sourceSettings.LastSpritzReminderMonth;
+                }
                 report.SettingsUpdated = true;
             }
 
@@ -266,6 +272,13 @@ public static class LegacyImportService
                 currentSettings.CustomActivities.Add(activity);
                 report.CustomActivitiesAdded++;
             }
+
+            if (currentSettings.UnlockSpritzIfNeeded())
+            {
+                report.SettingsUpdated = true;
+            }
+
+            ImportSpritz(source, target);
 
             if (string.IsNullOrWhiteSpace(currentSettings.EmployeeName) && !string.IsNullOrWhiteSpace(sourceSettings.EmployeeName))
             {
@@ -288,6 +301,29 @@ public static class LegacyImportService
         report.ImportedDays.Sort();
         report.KeptDays.Sort();
         return report;
+    }
+
+    /// <summary>Il registro degli spritz si importa solo se nella cartella attuale non ne esiste uno.</summary>
+    private static void ImportSpritz(PizziniStore source, PizziniStore target)
+    {
+        if (File.Exists(target.SpritzFilePath) || File.Exists(target.SpritzFilePath + ".bak") ||
+            !(File.Exists(source.SpritzFilePath) || File.Exists(source.SpritzFilePath + ".bak")))
+        {
+            return;
+        }
+
+        try
+        {
+            var ledger = source.LoadSpritz();
+            if (ledger.Accounts.Count > 0)
+            {
+                target.SaveSpritz(ledger);
+            }
+        }
+        catch (InvalidDataException)
+        {
+            // Il registro degli spritz non è essenziale: un file danneggiato non blocca l'importazione.
+        }
     }
 
     /// <summary>Crea un archivio ZIP con i dati attuali prima dell'importazione.</summary>
